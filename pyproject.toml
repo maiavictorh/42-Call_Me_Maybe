@@ -1,0 +1,32 @@
+[project]
+name = "call-me-maybe"
+version = "1.0.0"
+description = "Function calling with constrained decoding on Qwen3-0.6B"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pydantic>=2",
+    # Needed only by the provided llm_sdk package (never imported by src/).
+    "torch",
+    "transformers",
+]
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "mypy",
+    "pytest",
+]
+
+[tool.mypy]
+exclude = ["llm_sdk/", "\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = "llm_sdk.*"
+ignore_errors = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

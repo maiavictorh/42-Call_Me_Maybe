@@ -1,0 +1,21 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.flake8_cache/
+
+# Environments
+.venv/
+venv/
+
+# Generated at peer-review time (must not be committed)
+data/output/
+output/
+
+# Model downloads / editors
+.cache/
+.vscode/
+.idea/
+.DS_Store
